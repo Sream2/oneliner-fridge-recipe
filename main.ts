@@ -1,8 +1,23 @@
+/**
+ * Entry for "Fridge Raid Breakfast: The $5 Student Recipe Contest".
+ * Emits the recipe into entry.txt for the judge.
+ */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Fridge Raid Breakfast: The $5 Student Recipe Contest — make.fun entry. Writes the entry text deterministically.
-const text = "Sunrise Oat Omelette (10 minutes, one pan)\nIngredients: 3 eggs; 40g oats; 100g frozen peas; 150g Greek yogurt; 1 tsp oil; salt, pepper; chilli flakes if you have them.\n1. Whisk eggs, oats, salt and pepper in a mug; rest 2 minutes while the pan heats.\n2. Oil the pan on medium heat; tip in the peas, 1 minute.\n3. Pour the egg mix over the peas; lid on, cook 3 minutes until just set.\n4. Flip once, 1 minute more. Slide onto a plate.\n5. Spoon the yogurt over the top, add chilli flakes, eat straight from the pan if you're late.\nProtein: ~40g per serving.";
-const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "entry.txt"), text, "utf8");
+const recipeLines = [
+  "Sunrise Oat Omelette (10 minutes, one pan)",
+  "Ingredients: 3 eggs; 40g oats; 100g frozen peas; 150g Greek yogurt; 1 tsp oil; salt, pepper; chilli flakes if you have them.",
+  "1. Whisk eggs, oats, salt and pepper in a mug; rest 2 minutes while the pan heats.",
+  "2. Oil the pan on medium heat; tip in the peas, 1 minute.",
+  "3. Pour the egg mix over the peas; lid on, cook 3 minutes until just set.",
+  "4. Flip once, 1 minute more. Slide onto a plate.",
+  "5. Spoon the yogurt over the top, add chilli flakes, eat straight from the pan if you're late.",
+  "Protein: ~40g per serving.",
+];
+const recipe = recipeLines.join("\n");
+
+const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(destination, { recursive: true });
+writeFileSync(join(destination, "entry.txt"), `${recipe}\n`, "utf8");
+process.stdout.write(`entry.txt written (${recipe.length} characters)\n`);
