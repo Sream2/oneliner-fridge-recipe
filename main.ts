@@ -17,6 +17,20 @@ const recipeLines = [
 ];
 const recipe = recipeLines.join("\n");
 
+// Gate guard: the recipe must fit the contest's character budget and
+// keep its numbered steps — an unnumbered recipe is just a paragraph.
+function assertRecipeShape(text: string, maxChars: number): void {
+  if (text.length > maxChars) {
+    throw new Error(`recipe is ${text.length} chars, gate allows ${maxChars}`);
+  }
+  for (const step of ["1.", "2.", "3.", "4.", "5."]) {
+    if (!text.includes(step)) {
+      throw new Error(`recipe is missing step ${step}`);
+    }
+  }
+}
+assertRecipeShape(recipe, 1000);
+
 const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(destination, { recursive: true });
 writeFileSync(join(destination, "entry.txt"), `${recipe}\n`, "utf8");
